@@ -37,6 +37,12 @@ E. El juego es fácil de superar (solemos ganar) si sabemos equilibrar el dispar
 * `FirstPerson`
 * `LevelPrototyping`
 
+Hay un problema en la carpeta First Person que hay que arreglar con los siguientes pasos: 
+
+* En BP_FirsPersonPlayerController hay que reestablecer el IMC_Default como IMC
+* En BP_FirstPersonCharacter hay que reestablecer el IMC_MouseLook como IMC, además de conectar las event action (spliteadas) de los eventos IA_Look al nodo Aim, IA_MouseLook al nodo Aim, IA_Move al nodo Move, e IA_Jump al nodo Jump.
+
+
 ### Descarga
 📥 [Descargar archivos del proyecto en Google Drive](https://drive.google.com/drive/folders/1x_tmv3YvOeoc-B_lmeuPpOBNb4D0vQCV?pli=1)
 
