@@ -32,10 +32,9 @@ E. El juego es fácil de superar (solemos ganar) si sabemos equilibrar el dispar
 
 ### Archivos del proyecto
 * `Characters`
-* `Cursor`
-* `Stylized Provencal`
+* `Weapons`
 * `Starter Content`
-* `TopDown`
+* `FirstPerson`
 * `LevelPrototyping`
 
 ### Descarga
@@ -57,9 +56,9 @@ E. El juego es fácil de superar (solemos ganar) si sabemos equilibrar el dispar
 
 ## 📚 Referencias
 
-* *Splatoon* (Nintendo, 2015)
-* *Wolfenstein 3D* (id Software, 1992)
-* *Yo, Robot* (20th Century Fox, 2004)
+* id Software. (1992). *Wolfenstein 3D* [Videojuego]. Apogee Software.
+* Nintendo EAD. (2015). *Splatoon* [Videojuego]. Nintendo.
+* Proyas, A. (Director). (2004). *Yo, Robot* [Película]. 20th Century Fox.
 
 ---
 
