@@ -8,37 +8,15 @@ La estructura está basada en el enunciado de la [Práctica 3 (Pringa-Veletas)](
 
 ## 🎮 Características Principales y Mecánicas
 
-### A) Exploración del Mundo, Cámaras y Baldosas Mágicas
-Hay un mundo virtual por explorar que consiste en **3 niveles diferentes** representando el interior del caserón del brujo, el prado exterior —cuyo paisaje, además de la fachada exterior del caserón, tiene un molino al este (visualmente a la derecha del caserón)— y la cima de un monte al norte (visualmente arriba del caserón), al que accedemos acercándonos al inicio del camino que lleva a dicha cima.
+A. Hay un mundo virtual consistente en un nivel principal que representa una «arena de combate» con distintos obstáculos y localizaciones. Cada vez que empieza el juego cuatro participantes, dos por cada equipo (equipo rojo y equipo azul), aparecen aleatoriamente en distintos puntos de la arena, así como una serie de 9 objetivos (veletas) que también pueden aparecer en distintas localizaciones y otros recursos como armas, recargas de munición y «duchas». Hay un menú al inicio y otro al final de la partida.
 
-* **Controles base:** Movimiento con **clic izquierdo** e interacción con **clic derecho** del avatar que controla el jugador.
-* **Comportamiento de la cámara:**
-  * *Interior del caserón:* Cámara fija en tercera persona cercana al avatar.
-  * *Prado exterior:* Cámara casi cenital (no se ve la cima del monte) que sigue los movimientos del avatar sin rotar y desde cierta distancia.
-  * *Camino al norte:* Cámara fija que observa al avatar desde muy lejos, permitiendo ver el caserón y el prado exterior con el molino.
-* **Sistema de luz y color:** Dentro del caserón hay tres baldosas mágicas (roja, verde y azul) que se activan o desactivan al pisarlas. Al activarse, iluminan el interior de ese color y, al combinarlas, generan nuevos colores que habilitan distintos hechizos en el entorno.
+B. Nuestro protagonista interactúa con distintos objetos, como armas, recargas de munición, duchas y veletas. Hay tres tipos de arma: pistola, rifle y lanzagranadas… siendo cada una más poderosa que la anterior en cuanto a la capacidad de «pringar» (dañar) veletas y otros jugadores, pero también más lenta y de munición más escasa y valiosa. Sobre la pantalla se muestra un resumen del inventario del protagonista (las armas que va cogiendo, salvo la pistola que tiene de serie) y cuando se selecciona un arma también se muestra la munición restante. Si nuestro protagonista está muy pringoso, porque ha recibido mucho daño (pringue) de los proyectiles amigos o enemigos, aparece un icono que indica que ya no puede disparar y necesita pasarse por la ducha para recuperar su limpieza original.
 
-### B) Posesión y Físicas
-Cambiando la luz de las baldosas podemos dar vida a varios objetos inanimados, que se mueven gracias a la física o a la «posesión» del jugador, usando controles de entrada y cámaras diferentes según el objeto. Esto permite avanzar en las tareas encomendadas por el brujo con el objetivo último de fabricar sacos de harina para su repostería.
+C. Las veletas, al igual que los demás personajes, muestran una barra encima de ellos que indica cómo de pringadas están. Según la veleta se va pringando se mueve a menor velocidad y cuando está muy pringada se para totalmente, cambiando su color al del equipo del último jugador que la disparó y contando como 1 punto para dicho equipo. Cuando un equipo ha parado 5 veletas se declara vencedor de la ronda y el nivel con todo su contenido vuelve a reiniciarse. En la pantalla también hay un cronómetro que indica cuánto queda de los 5 minutos que dura la partida completa, más las rondas ganadas y las veletas paradas en esta ronda por cada equipo. El avatar que controlamos puede quedarse incapacitado para disparar si está muy pringado, aunque los avatares tienen mucha más resistencia al pringue que las veletas.
 
-### C) Tarea 1: Reparación del Carro (Hechizo de Levitación)
-* **Ubicación:** En el prado, cerca de la fachada del caserón.
-* **Requisito:** Luz **amarilla** (baldosas **roja + verde** activas).
-* **Mecánica:** Al hacer **clic derecho** sobre la rueda de repuesto (que brilla con luz amarilla), se activa el hechizo de levitación. La cámara queda fija en perspectiva hacia el carro y el movimiento del ratón deja de controlar al avatar para mover «telepáticamente» la rueda por el aire hasta encajarla en el carro volcado, reparándolo mágicamente.
+D. Los enemigos buscan los objetivos más interesantes por el nivel, generalmente veletas que tienen cerca pero a veces también nos atacan a nosotros o al otro jugador de nuestro equipo. Con su comportamiento inteligente son capaces de detectar (mediante percepción visual, si hay algún otro jugador cerca), saben el nivel de pringue de cada objetivo y pueden perseguir, huir y hasta disparar desde cierta distancia a las veletas o los jugadores hasta pringarlos del todo.
 
-### D) Tarea 2: Carga de Trigo (Hechizo de Propulsión)
-* **Ubicación:** En la cima del monte al norte del caserón.
-* **Requisito:** Carro previamente reparado y luz **morada** (baldosas **roja + azul** activas).
-* **Mecánica:** Hay que cargar **3 barriles de trigo** en el carro. Como pesan demasiado, el jugador debe colocarse cerca de un barril (brillando en morado), apuntar hacia el carro y hacer **clic derecho** para empujarlo monte abajo mediante el hechizo de propulsión. Si un barril choca contra obstáculos del escenario que no sean el carro arreglado, recibe daño; si acumula demasiado, se destruye y reaparece en su posición original a los 5 segundos.
-
-### E) Tarea 3: Transporte al Molino (Hechizo de Conducción)
-* **Ubicación:** Prado este, cruzando el puente sobre el río hasta el pie del molino.
-* **Requisito:** Carro reparado, cargado con los 3 barriles (brillando en cian) y luz **cian** (baldosas **verde + azul** activas).
-* **Mecánica:** Al hacer **clic derecho**, el jugador toma el control del carro con una cámara muy cercana en primera persona para recorrer un camino tortuoso:
-  * *Movimiento del ratón:* Gira el vehículo-avatar levemente a izquierda o derecha.
-  * *Mantener clic izquierdo:* Acelera el carro (soltarlo reduce la velocidad progresivamente debido a su alta inercia).
-  * *Penalización:* Si el carro se sale totalmente del camino, reaparece en su posición inicial sin barriles, obligando a repetir la segunda tarea.
-* **Progresión y Guardado:** Al llegar al molino se completa el juego y vuelve a empezar desde el principio, añadiendo un **saco de harina** dentro del caserón como trofeo permanente guardado en el disco duro para futuras partidas.
+E. El juego es fácil de superar (solemos ganar) si sabemos equilibrar el disparar veletas con lanzar alguna granada o algo así de contundente a enemigos que estén a punto de llevarse nuestra puntuación. Sin embargo, se vuelve difícil (solemos perder) si jugamos de manera imprudente, sin mucho criterio o si no me coordino bien con mi compañero. 
 
 ---
 
