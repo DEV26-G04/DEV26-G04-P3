@@ -22,7 +22,7 @@ E. El juego es fácil de superar (solemos ganar) si sabemos equilibrar el dispar
 
 ## 🛠️ Punto de Partida y Dinámica de Combate
 
-* **Motor y Plantillas:** Desarrollado en **Unreal Engine 5.8** partiendo de *Spinner Base* (o la plantilla *First Person* con la variante *Arena Shooter*, que incluye vista en primera persona, disparo, cambio de arma y dos enemigos con IA). Se utilizan recursos de *Starter Content*, *Quixel Megascans* y paquetes gratuitos de Fab (*Modular SciFi Season 1 & 2 Starter Bundle*).
+* **Motor y Plantillas:** Desarrollado en **Unreal Engine 5.8** partiendo del proyecto <a href = "https://github.com/narratech/spinner-base"> *Spinner Base* </a>.
 * **Dinámica:** Pringar de pintura todas las veletas, esquivando o pringando a los enemigos y cooperando con compañeros que comparten nuestras mismas mecánicas.
 * **Sistema de Castigo:** Si el protagonista recibe demasiado daño (pringue) de proyectiles enemigos o amigos, aparece un icono indicando que no puede disparar y debe pasar por la ducha para recuperar su limpieza original.
 
@@ -31,6 +31,8 @@ E. El juego es fácil de superar (solemos ganar) si sabemos equilibrar el dispar
 ## 📦 Instalación y Uso
 
 ### Archivos del proyecto
+Hay que descargarse algunas carpetas desde el siguiente enlace de [Google Drive](https://drive.google.com/drive/folders/1x_tmv3YvOeoc-B_lmeuPpOBNb4D0vQCV?pli=1). Estas son: 
+
 * `Characters`
 * `Weapons`
 * `Starter Content`
@@ -42,21 +44,59 @@ Hay un problema en la carpeta First Person que hay que arreglar con los siguient
 * En BP_FirsPersonPlayerController hay que reestablecer el IMC_Default como IMC
 * En BP_FirstPersonCharacter hay que reestablecer el IMC_MouseLook como IMC, además de conectar las event action (spliteadas) de los eventos IA_Look al nodo Aim, IA_MouseLook al nodo Aim, IA_Move al nodo Move, e IA_Jump al nodo Jump.
 
-
-### Descarga
-📥 [Descargar archivos del proyecto en Google Drive](https://drive.google.com/drive/folders/1x_tmv3YvOeoc-B_lmeuPpOBNb4D0vQCV?pli=1)
+### Ejecutables 
+En la sección *Releases* del repositorio se encuentra disponible un ejecutable del proyecto.
 
 ---
 
 ## 🎥 Video Demo
 
-*(Espacio reservado para el enlace o incrustación del vídeo demostrativo)*
-
 ---
 
 ## 📁 Contenido
 
-*(To do...)*
+### 🚿 Duchas 
+Sitios especiales que se reparten a lo largo del mapa y permiten recuperar la "salud" a los personajes (jugador y bots) al pasar por ellos. Mientras se permanece en ella se muestra una pequeña luz <strong> azul </strong> indicando que la ducha está limpiando/curando, cuando al personaje no le quede pringue dicha luz se apagará.  
+
+### 🔫 Armas 
+
+Las armas disponibles en el juego son la pistola, el rifle de asalto y el lanzagranadas. La pistola la tiene por defecto el jugador al empezar la partida, el resto de ellas aparecen en puntos específicos del mapa. Cada una de ellas tiene un cargador con balas (con una capacidad máxima concreta de cada arma). 
+
+| | Cadencia | Cargador | Potencia|
+| ----  | -------- | -------- | --------|
+| Pistola| Baja| Poco | Baja |
+| Rifle | Alta| Mucho | Media |
+| Lanzagranadas | Poca | Poco | Alta |
+
+#### Munición 
+Para poder cargar el arma, en el mapa se encontrarán varias cajas de munición por las cuales el jugador debe pasar a través de ellas para obtenerlas. 
+
+### 📺 Interfaz de usuario 
+
+#### Menú principal 
+Donde se empieza el juego, para que empiece la partida el jugador debe presionar el botón *Jugar* 
+
+#### HUD de armas 
+##### Boceto
+
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSgbM4lwDzel9wGdrH20Dx8nK45DoeVL3iAYBNNocZTK1nFUgBYBmGxWweDcaMJVmK7HvwxLm8WijgL/pub?w=480&amp;h=480">
+
+Dos elementos principales; a la derecha se encuentran los slots de las armas que has recogido, y a la izquierda la munición que te queda de dicha arma. La arma que llevas equipada en ese momento se representa mediante un bordeado verde en su *slot*.
+
+#### HUD de la arena 
+##### Boceto
+
+Se encarga de informar al jugador de: 
+* Tiempo restante de la partida. 
+* Rondas ganadas por cada equipo. 
+* Puntos obtenidos por cada equipo en la ronda actual. 
+
+Además, cada vez que finalice una ronda se mostrará durante 2.5 segundos una pantalla resumen de como va la partida hasta el momento. 
+
+#### Menú "Fin de partida"
+Informa del resultado global de la partida. También consta de un botón *Volver a jugar* para repetir la partida al presionarlo. 
+
+### 👾 IA de los NPC's 
 
 ---
 
@@ -65,6 +105,7 @@ Hay un problema en la carpeta First Person que hay que arreglar con los siguient
 * id Software. (1992). *Wolfenstein 3D* [Videojuego]. Apogee Software.
 * Nintendo EAD. (2015). *Splatoon* [Videojuego]. Nintendo.
 * Proyas, A. (Director). (2004). *Yo, Robot* [Película]. 20th Century Fox.
+* Narratech. (s.f.). Pringa Veletas. Desarrollo de videojuegos. Recuperado el 2 de diciembre de 2026, de https://narratech.com/es/desarrollo-de-videojuegos/herramientas/pringa-veletas/
 
 ---
 
