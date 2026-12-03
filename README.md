@@ -71,10 +71,12 @@ Las armas disponibles en el juego son la pistola, el rifle de asalto y el lanzag
 #### Munición 
 Para poder cargar el arma, en el mapa se encontrarán varias cajas de munición por las cuales el jugador debe pasar a través de ellas para obtenerlas. 
 
+### Veletas 
+Objetivos del jugador y de los NPC's. A medida que van llenándose de pringue, van reduciendo su velocidad de giro hasta detenerse.  
 ### 📺 Interfaz de usuario 
 
 #### Menú principal 
-Donde se empieza el juego, para que empiece la partida el jugador debe presionar el botón *Jugar* 
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSOhr8SNRpNhtud-FOU2kRQpfrodcEk7ubUlPZr0f23mU29cAXa4gvANlV_U8DWzH1h9Uj6cjmm66Kn/pub?w=480&amp;h=360">
 
 #### HUD de armas 
 ##### Boceto
@@ -85,8 +87,9 @@ Dos elementos principales; a la derecha se encuentran los slots de las armas que
 
 #### HUD de la arena 
 ##### Boceto
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vTtpIVv0E4acZbfm1-gCfmHLwM88j0EvHj7q4rNd2AXl7Vfh9DYipd7zavxxIx0y04Kriy4rBtC7_8J/pub?w=480&amp;h=360">
 
-Se encarga de informar al jugador de: 
+Informa al jugador de 
 * Tiempo restante de la partida. 
 * Rondas ganadas por cada equipo. 
 * Puntos obtenidos por cada equipo en la ronda actual. 
@@ -94,9 +97,43 @@ Se encarga de informar al jugador de:
 Además, cada vez que finalice una ronda se mostrará durante 2.5 segundos una pantalla resumen de como va la partida hasta el momento. 
 
 #### Menú "Fin de partida"
-Informa del resultado global de la partida. También consta de un botón *Volver a jugar* para repetir la partida al presionarlo. 
+<img src="https://docs.google.com/drawings/d/e/2PACX-1vSsH9KwkRP65GIXzDewuxMnjtIZ4Vl-lOnSBsynyO2RxxWHjv59bCUyeWytxyoiQ3Fq-EN7zzitxlLR/pub?w=480&amp;h=360">
 
 ### 👾 IA de los NPC's 
+Tienen tres comportamientos: 
+
+1. Ir a por el jugador
+2. Ir a la ducha
+3. Ir a por la veleta
+
+Hay un NPC que comparte equipo con el jugador y otros dos que son del equipo contrario. Pero ambos usarán el mismo *Behaviour Tree* , que es el siguiente. 
+
+``` mermaid 
+flowchart TD
+    A([INICIO NPC]) --> B{¿Pringue acumulado<br/>superior al límite?}
+
+    B -->|Sí| C[IR A DUCHAS]
+    C --> D{¿Está limpio?}
+    D -->|No| C
+    D -->|Sí| A
+
+    B -->|No| E{¿Hay jugadores enemigos<br/>al alcance?}
+
+    E -->|Sí| F[DISPARAR JUGADOR]
+    F --> G{¿Ha alcanzado el límite<br/>de pringue?}
+    G -->|Sí| C
+    G -->|No| A
+
+    E -->|No| H{¿Veleta limpia<br/>cerca?}
+
+    H -->|Sí| I[DISPARAR VELETA]
+    I --> J{¿Ha alcanzado el límite<br/>de pringue?}
+    J -->|Sí| C
+    J -->|No| A
+
+    H -->|No| K[BUSCAR VELETA]
+    K --> A
+```
 
 ---
 
