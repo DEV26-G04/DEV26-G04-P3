@@ -51,7 +51,7 @@ En la sección *Releases* del repositorio se encuentra disponible un ejecutable 
 
 ## 🎥 Video Demo
 
----
+[![DEMO](https://img.youtube.com/vi/SnG6qBI1S9Y/0.jpg)](https://youtu.be/SnG6qBI1S9Y)
 
 ## 📁 Contenido
 
