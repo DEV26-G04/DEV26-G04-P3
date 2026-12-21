@@ -1,5 +1,8 @@
 # DEV26-G04-P3
 
+### Realizada por [Alonso Campillo](https://github.com/AlonsoCampi09) y [Juan Girón](https://github.com/JuanUNI001) 
+
+
 Videojuego de disparos 3D para un solo jugador que consiste en disparar pintura a veletas con ayuda de compañeros y enfrentando a enemigos que se mueven y disparan como nosotros.
 
 La estructura está basada en el enunciado de la [Práctica 3 (Pringa-Veletas)](https://narratech.com/es/desarrollo-de-videojuegos/herramientas/pringa-veletas/) de la asignatura **Desarrollo de Videojuegos**, donde destacamos las siguientes características:
@@ -8,15 +11,17 @@ La estructura está basada en el enunciado de la [Práctica 3 (Pringa-Veletas)](
 
 ## 🎮 Características Principales y Mecánicas
 
-A. Hay un mundo virtual consistente en un nivel principal que representa una «arena de combate» con distintos obstáculos y localizaciones. Cada vez que empieza el juego cuatro participantes, dos por cada equipo (equipo rojo y equipo azul), aparecen aleatoriamente en distintos puntos de la arena, así como una serie de 9 objetivos (veletas) que también pueden aparecer en distintas localizaciones y otros recursos como armas, recargas de munición y «duchas». Hay un menú al inicio y otro al final de la partida.
+A. El juego empieza en un escenario que simula una arena de batalla donde el jugador se enfrentará en una competición 2 vs 2 (siendo los demás participantes NPC's) por ver quien "captura" antes los 5 objetivos, en esta ocasión las llamamos veletas, usando sus armas de pintura dentro del tiempo cronometrado. Al inicio del juego hay un menú para comenzar la partida, y al agotarse el tiempo sale otro menú con la opción de volver a jugar. 
 
-B. Nuestro protagonista interactúa con distintos objetos, como armas, recargas de munición, duchas y veletas. Hay tres tipos de arma: pistola, rifle y lanzagranadas… siendo cada una más poderosa que la anterior en cuanto a la capacidad de «pringar» (dañar) veletas y otros jugadores, pero también más lenta y de munición más escasa y valiosa. Sobre la pantalla se muestra un resumen del inventario del protagonista (las armas que va cogiendo, salvo la pistola que tiene de serie) y cuando se selecciona un arma también se muestra la munición restante. Si nuestro protagonista está muy pringoso, porque ha recibido mucho daño (pringue) de los proyectiles amigos o enemigos, aparece un icono que indica que ya no puede disparar y necesita pasarse por la ducha para recuperar su limpieza original.
+B. El jugador puede obtener tres tipos de armas: una pistola, un rifle y un lanzagranadas. La información sobre qué armas ha recolectado, cuál tiene equipada en ese momento y cuánta munición le queda se muestra en la pantalla en todo momento (si se queda sin munición debe recoger alguna caja de las que están repartidas por el escenario). 
 
-C. Las veletas, al igual que los demás personajes, muestran una barra encima de ellos que indica cómo de pringadas están. Según la veleta se va pringando se mueve a menor velocidad y cuando está muy pringada se para totalmente, cambiando su color al del equipo del último jugador que la disparó y contando como 1 punto para dicho equipo. Cuando un equipo ha parado 5 veletas se declara vencedor de la ronda y el nivel con todo su contenido vuelve a reiniciarse. En la pantalla también hay un cronómetro que indica cuánto queda de los 5 minutos que dura la partida completa, más las rondas ganadas y las veletas paradas en esta ronda por cada equipo. El avatar que controlamos puede quedarse incapacitado para disparar si está muy pringado, aunque los avatares tienen mucha más resistencia al pringue que las veletas.
+   Si el jugador ha recibido demasiado pringue, este no puede disparar hasta que vaya a alguna de las duchas que hay por el mapa para limpiarse mientras se queda quieto. 
 
-D. Los enemigos buscan los objetivos más interesantes por el nivel, generalmente veletas que tienen cerca pero a veces también nos atacan a nosotros o al otro jugador de nuestro equipo. Con su comportamiento inteligente son capaces de detectar (mediante percepción visual, si hay algún otro jugador cerca), saben el nivel de pringue de cada objetivo y pueden perseguir, huir y hasta disparar desde cierta distancia a las veletas o los jugadores hasta pringarlos del todo.
+C. En cuanto a las veletas, cuando el jugador se acerca a alguna de ellas puede ver su barra de vida, donde el color de esta refleja cuál equipo tiene ya su control. Cuando algún equipo captura 5 veletas, gana la ronda y se continua con la partida, reiniciándose todos los elementos (jugador, NPC's, veletas...). Además de la información de las armas, también es visible el tiempo que queda de partida, las veletas capturadas, las rondas ganadas...
 
-E. El juego es fácil de superar (solemos ganar) si sabemos equilibrar el disparar veletas con lanzar alguna granada o algo así de contundente a enemigos que estén a punto de llevarse nuestra puntuación. Sin embargo, se vuelve difícil (solemos perder) si jugamos de manera imprudente, sin mucho criterio o si no me coordino bien con mi compañero. 
+D. Los enemigos buscan los objetivos más interesantes por el nivel, generalmente veletas que tienen cerca pero a veces también atacan al jugador o a su compañero. Con su comportamiento inteligente son capaces de detectar (mediante percepción visual, si hay algún otro jugador cerca), saben el nivel de pringue de cada objetivo y pueden perseguir, huir y hasta disparar desde cierta distancia a las veletas o los jugadores hasta pringarlos del todo.
+
+E. El juego es fácil de superar (es decir, ganar) si se sabe equilibrar el disparar veletas con combatir a los enemigos que estén a punto de llevarse la puntuación. Sin embargo, se vuelve difícil (es decir, perder) si se juega de manera imprudente, sin mucho criterio o si no hay coordinación con el compañero. 
 
 ---
 
@@ -39,10 +44,25 @@ Hay que descargarse algunas carpetas desde el siguiente enlace de [Google Drive]
 * `FirstPerson`
 * `LevelPrototyping`
 
-Hay un problema en la carpeta First Person que hay que arreglar con los siguientes pasos: 
+La estructura del proyecto es la siguiente (sin incluir las carpetas de Drive que van dentro de Content) 
 
-* En BP_FirsPersonPlayerController hay que reestablecer el IMC_Default como IMC
-* En BP_FirstPersonCharacter hay que reestablecer el IMC_MouseLook como IMC, además de conectar las event action (spliteadas) de los eventos IA_Look al nodo Aim, IA_MouseLook al nodo Aim, IA_Move al nodo Move, e IA_Jump al nodo Jump.
+```text
+DEV26-G04-P3/
+├── Config/
+├── Content/
+|   ├── Spinner_Base
+|   ├── DEV26_G04_P3
+└── └── fix
+```
+
+* Dentro de la carpeta Content/Spinner Base está el punto de partida, donde nosotros hemos completado algunas   funcionalidades que faltaban. 
+
+* En la carpeta de Content/DEV26-G04-P3 se encuentra la fuente de texto que se usa en el juego, más la interfaz de usuario correspondiente al menú principal y al menú final. 
+
+* Dentro de las carpetas descargadas de Drive, concretamente en FirstPerson, hay un problema que hay que arreglar de la siguiente manera:
+
+     En la carpeta Content/fix hay que copiar los dos archivos (BP_FirstPersonCharacter.uasset y
+     BP_FirstPersonPlayerController.uasset) y pegarlos de vuelta en la carpeta First Person. 
 
 ### Ejecutables 
 En la sección *Releases* del repositorio se encuentra disponible un ejecutable del proyecto.
@@ -60,7 +80,7 @@ Sitios especiales que se reparten a lo largo del mapa y permiten recuperar la "s
 
 ### 🔫 Armas 
 
-Las armas disponibles en el juego son la pistola, el rifle de asalto y el lanzagranadas. La pistola la tiene por defecto el jugador al empezar la partida, el resto de ellas aparecen en puntos específicos del mapa. Cada una de ellas tiene un cargador con balas (con una capacidad máxima concreta de cada arma). 
+Las armas disponibles en el juego son la pistola, el rifle de asalto y el lanzagranadas. Las tres aparecen en puntos específicos del mapa y cada una de ellas tiene un cargador con balas (con una capacidad máxima concreta de cada arma). 
 
 | | Cadencia | Cargador | Potencia|
 | ----  | -------- | -------- | --------|
@@ -106,7 +126,7 @@ Tienen tres comportamientos:
 2. Ir a la ducha
 3. Ir a por la veleta
 
-Hay un NPC que comparte equipo con el jugador y otros dos que son del equipo contrario. Pero ambos usarán el mismo *Behaviour Tree* , que es el siguiente. 
+Hay un NPC que comparte equipo con el jugador y otros dos que son del equipo contrario. Pero ambos usarán el mismo Árbol de Comportamiento , que es el siguiente. 
 
 ``` mermaid 
 flowchart TD
@@ -141,9 +161,9 @@ flowchart TD
 
 * id Software. (1992). *Wolfenstein 3D* [Videojuego]. Apogee Software.
 * Nintendo EAD. (2015). *Splatoon* [Videojuego]. Nintendo.
+* Valve. (2012). Counter-Strike: Global Offensive [Videojuego]. Valve Corporation.
 * Proyas, A. (Director). (2004). *Yo, Robot* [Película]. 20th Century Fox.
 * Narratech. (s.f.). Pringa Veletas. Desarrollo de videojuegos. Recuperado el 2 de diciembre de 2026, de https://narratech.com/es/desarrollo-de-videojuegos/herramientas/pringa-veletas/
-
 ---
 
 ## 📄 Licencia
