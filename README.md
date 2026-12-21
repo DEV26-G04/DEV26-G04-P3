@@ -1,7 +1,7 @@
 # DEV26-G04-P3
-
+---
 ### Realizada por [Alonso Campillo](https://github.com/AlonsoCampi09) y [Juan Girón](https://github.com/JuanUNI001) 
-
+---
 
 Videojuego de disparos 3D para un solo jugador que consiste en disparar pintura a veletas con ayuda de compañeros y enfrentando a enemigos que se mueven y disparan como nosotros.
 
@@ -129,30 +129,42 @@ Tienen tres comportamientos:
 Hay un NPC que comparte equipo con el jugador y otros dos que son del equipo contrario. Pero ambos usarán el mismo Árbol de Comportamiento , que es el siguiente. 
 
 ``` mermaid 
+
 flowchart TD
-    A([INICIO NPC]) --> B{¿Pringue acumulado<br/>superior al límite?}
-
-    B -->|Sí| C[IR A DUCHAS]
-    C --> D{¿Está limpio?}
-    D -->|No| C
-    D -->|Sí| A
-
-    B -->|No| E{¿Hay jugadores enemigos<br/>al alcance?}
-
-    E -->|Sí| F[DISPARAR JUGADOR]
-    F --> G{¿Ha alcanzado el límite<br/>de pringue?}
-    G -->|Sí| C
-    G -->|No| A
-
-    E -->|No| H{¿Veleta limpia<br/>cerca?}
-
-    H -->|Sí| I[DISPARAR VELETA]
-    I --> J{¿Ha alcanzado el límite<br/>de pringue?}
-    J -->|Sí| C
-    J -->|No| A
-
-    H -->|No| K[BUSCAR VELETA]
+    A([INICIO]) --> B[PERCEPCIÓN VISUAL]
+    
+    B --> C[Detectar jugadores,<br/>veletas y duchas]
+    
+    C --> D{¿Pringue propio<br/>superior al límite?}
+    
+    D -->|Sí| E[IR A DUCHAS]
+    E --> F{¿Está limpio?}
+    F -->|No| E
+    F -->|Sí| A
+    
+    D -->|No| G{¿Hay jugadores<br/>visibles?}
+    
+    G -->|Sí| H[VALORAR OBJETIVOS]
+    G -->|No| M{¿Hay veletas<br/>visibles?}
+    
+    H --> I[Evaluar equipo,<br/>distancia y nivel<br/>de pringue del objetivo]
+    
+    I --> J{¿Existe una amenaza<br/>demasiado peligrosa?}
+    
+    J -->|Sí| K[HUIR / BUSCAR<br/>COBERTURA]
     K --> A
+    
+    J -->|No| L{¿Hay enemigos<br/>al alcance?}
+    
+    L -->|Sí| N[DISPARAR JUGADOR]
+    L -->|No| M
+    
+    M -->|Sí| O[DISPARAR VELETA]
+    M -->|No| P[BUSCAR VELETA]
+    
+    N --> A
+    O --> A
+    P --> A
 ```
 
 ---
